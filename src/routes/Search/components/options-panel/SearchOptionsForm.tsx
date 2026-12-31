@@ -7,6 +7,7 @@ import * as UI from '@/types/ui';
 import HubSelectField from './HubSelectField';
 import SizeField from './SizeField';
 import FileTypeField from './FileTypeField';
+import AgeField from './AgeField';
 
 import Form, {
   FormFieldChangeHandler,
@@ -24,6 +25,9 @@ interface Entry extends UI.FormValueMap {
     min_size: number | null;
     max_size: number | null;
   };
+  excluded: Array<string | null> | null;
+  max_age: number | null; // Seconds
+  free_slots_only: boolean | null;
 }
 
 export interface SearchOptionsFormProps extends Pick<UI.RouteComponentProps, 'location'> {
@@ -65,6 +69,23 @@ const Fields: UI.FormFieldDefinition[] = [
         optional: true,
       },
     ],
+  },
+  {
+    key: 'max_age',
+    title: 'Maximum age',
+    type: API.SettingTypeEnum.NUMBER,
+    optional: true,
+  },
+  {
+    key: 'excluded',
+    title: 'Excluded words',
+    type: API.SettingTypeEnum.LIST,
+    item_type: API.SettingTypeEnum.STRING,
+  },
+  {
+    key: 'free_slots_only',
+    title: 'Only users with free slots',
+    type: API.SettingTypeEnum.BOOLEAN,
   },
 ];
 
@@ -117,6 +138,10 @@ class SearchOptionsForm extends PureComponent<SearchOptionsFormProps> {
     } else if (id === 'min_size' || id === 'max_size') {
       Object.assign(fieldOptions, {
         template: SizeField,
+      });
+    } else if (id === 'max_age') {
+      Object.assign(fieldOptions, {
+        template: AgeField,
       });
     } else if (id === 'excluded') {
       Object.assign(fieldOptions, {

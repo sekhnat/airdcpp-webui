@@ -47,11 +47,13 @@ describe('Search layout', () => {
 
   beforeEach(() => {
     server =
-      getMockServer(/*{
+      getMockServer(
+        /*{
       loggerOptions: {
         logLevel: 'verbose',
       },
-    }*/);
+    }*/
+      );
   });
 
   afterEach(() => {
@@ -332,6 +334,68 @@ describe('Search layout', () => {
     clickButton('Search', getByRole);
 
     await waitExpectRequestToMatchSnapshot(onPostHubSearch);
+
+    await navigateToUrl('/', router);
+  });
+
+  test('should handle filtering options', async () => {
+    const renderData = await renderLayout();
+    const {
+      getByRole,
+      findByRole,
+      getByPlaceholderText,
+      queryByRole,
+
+      sessionStore,
+      router,
+
+      onPostHubSearch,
+      userEvent,
+    } = renderData;
+
+    sessionStore.getState().hubs.init([HubADC1, HubADC2]);
+    await waitFor(() =>
+      expect(getByPlaceholderText('Enter search string...')).toBeTruthy(),
+    );
+
+    await clickIconButton('Open search options', renderData);
+    await waitFor(() => expect(getByRole('form')).toBeTruthy());
+    await waitForLoader(queryByRole);
+
+    // Hubs
+    await userEvent.click(getByRole('button', { name: 'Hubs' }));
+    await userEvent.click(await findByRole('button', { name: 'Select operator hubs' }));
+
+    // Age
+    await setInputFieldValuesByName(renderData, { 'Maximum age': '2' });
+    await userEvent.selectOptions(
+      getByRole('combobox', { name: 'Maximum age' }),
+      'Weeks',
+    );
+
+    // Excluded words
+    await userEvent.click(getByRole('button', { name: 'Add' }));
+    const excludedField = getByRole('form').querySelector<HTMLInputElement>(
+      'input[name="excluded[0]"], input[name*="excluded"]',
+    )!;
+    await userEvent.type(excludedField, 'beta');
+
+    await userEvent.click(getByRole('checkbox', { name: 'Only users with free slots' }));
+
+    await setInputFieldValuesByPlaceholder(renderData, {
+      'Enter search string...': 'ubuntu',
+    });
+    clickButton('Search', getByRole);
+
+    await waitFor(() => expect(onPostHubSearch).toHaveBeenCalledTimes(1));
+    const { data } = onPostHubSearch.mock.calls[0][0];
+    const { min_age, ...query } = data.query;
+    expect(query).toEqual({ pattern: 'ubuntu', excluded: ['beta'] });
+    expect(data.hub_urls).toEqual([HubADC1.hub_url]);
+    expect(data.free_slots_only).toBe(true);
+
+    const expectedAge = Date.now() / 1000 - 14 * 24 * 60 * 60;
+    expect(Math.abs(min_age - expectedAge)).toBeLessThan(60);
 
     await navigateToUrl('/', router);
   });

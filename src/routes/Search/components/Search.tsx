@@ -37,6 +37,22 @@ interface SearchDataProps extends DataProviderDecoratorChildProps, WithTranslati
 }
 
 const SEARCH_HUBS_KEY = 'search_hubs';
+const SEARCH_MAX_AGE_KEY = 'search_max_age';
+
+const loadMaxAge = () => {
+  return loadSessionProperty<number | null>(SEARCH_MAX_AGE_KEY, null);
+};
+
+const saveMaxAge = (maxAge: number | null) => {
+  if (!maxAge) {
+    removeSessionProperty(SEARCH_MAX_AGE_KEY);
+  } else {
+    saveSessionProperty(SEARCH_MAX_AGE_KEY, maxAge);
+  }
+};
+
+// The API uses a timestamp of the oldest allowed item
+const toMinAge = (maxAge: number) => Math.floor(Date.now() / 1000) - maxAge;
 
 const loadHubOptions = () => {
   const options = loadSessionProperty<string[] | null>(SEARCH_HUBS_KEY, null);
@@ -76,14 +92,19 @@ const Search: React.FC<SearchDataProps> = ({ instance, t }) => {
           ? null
           : query.file_type,
       hub_urls: loadHubOptions(),
+      max_age: loadMaxAge(),
+      free_slots_only: instance.free_slots_only,
     };
   };
 
   const search = async (pattern: string, options?: SearchOptions) => {
     socket.logger.info(`Searching for ${pattern}`);
     saveHubOptions(options?.hub_urls || null);
+    saveMaxAge(options?.max_age || null);
 
-    const { hub_urls, size_limits, ...queryOptions } = options || {};
+    const { hub_urls, size_limits, max_age, excluded, free_slots_only, ...queryOptions } =
+      options || {};
+    const excludedWords = excluded?.filter((word): word is string => !!word);
     try {
       const res = await doSearch(
         instance,
@@ -92,9 +113,12 @@ const Search: React.FC<SearchDataProps> = ({ instance, t }) => {
             pattern,
             ...size_limits,
             ...queryOptions,
+            ...(!!excludedWords?.length && { excluded: excludedWords }),
+            ...(!!max_age && { min_age: toMinAge(max_age) }),
           },
           priority: API.PriorityEnum.HIGH,
           hub_urls,
+          ...(!!free_slots_only && { free_slots_only }),
         },
         socket,
       );

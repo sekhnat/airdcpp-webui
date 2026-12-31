@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import * as React from 'react';
 
 import Button from '@/components/semantic/Button';
@@ -21,8 +21,10 @@ import DataProviderDecorator, {
 import { isValueSet } from '@/utils/FormUtils';
 import { useLocation } from 'react-router';
 
-interface SearchOptionsButtonProps
-  extends Pick<SearchOptionsFormProps, 'onChange' | 'value'> {
+interface SearchOptionsButtonProps extends Pick<
+  SearchOptionsFormProps,
+  'onChange' | 'value'
+> {
   moduleT: UI.ModuleTranslator;
 }
 
@@ -44,7 +46,13 @@ const removeEmptyProperties = (value: SearchOptions) => {
   return ret;
 };
 
-const SearchOptionsButton: React.FC<Props> = ({ moduleT, onChange, value, hubs }) => {
+const SearchOptionsButton: React.FC<Props> = ({
+  moduleT,
+  onChange,
+  value,
+  hubs,
+  refetchData,
+}) => {
   const location = useLocation();
   const onValueChanged = (newValue: SearchOptions | null) => {
     if (newValue) {
@@ -78,6 +86,8 @@ const SearchOptionsButton: React.FC<Props> = ({ moduleT, onChange, value, hubs }
         return isValueSet(curValue);
       }).length;
 
+  const contentUpdateTrigger = useMemo(() => ({ value, hubs }), [value, hubs]);
+
   return (
     <Popup
       triggerClassName="options"
@@ -103,9 +113,13 @@ const SearchOptionsButton: React.FC<Props> = ({ moduleT, onChange, value, hubs }
           }
           title="Search options"
           aria-label="Open search options"
+          onClick={() => {
+            // There are no events for operator status changes
+            refetchData(['hubs']);
+          }}
         />
       }
-      contentUpdateTrigger={value}
+      contentUpdateTrigger={contentUpdateTrigger}
     >
       {(hide) => (
         <SearchOptionsForm

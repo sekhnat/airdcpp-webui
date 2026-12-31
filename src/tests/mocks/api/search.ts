@@ -10,6 +10,7 @@ import * as API from '@/types/api';
 export const SearchInstance1Response = {
   current_search_id: '856675959',
   expires_in: null,
+  free_slots_only: false,
   id: 2,
   owner: 'session:65277045:webui',
   query: {
@@ -29,6 +30,7 @@ export const SearchInstance1Response = {
 export const SearchInstanceNewResponse = {
   current_search_id: '',
   expires_in: null,
+  free_slots_only: false,
   id: 3,
   owner: 'session:2556366335:webui',
   query: null,

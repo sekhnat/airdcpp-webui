@@ -7,6 +7,9 @@ import * as UI from '@/types/ui';
 
 import Checkbox from '@/components/semantic/Checkbox';
 import { updateMultiselectValues } from '@/utils/FormUtils';
+import Button from '@/components/semantic/Button';
+import { useTranslation } from 'react-i18next';
+import { translate } from '@/utils/TranslationUtils';
 import HubIcon from '@/components/icon/HubIcon';
 import { FormAccordion } from './AccordionField';
 
@@ -24,11 +27,14 @@ interface DataProps {
 type Props = HubSelectFieldProps & DataProps;
 
 const HubSelectField: React.FC<Props> = ({ hubs, value, onChange, labelledById }) => {
+  const { t } = useTranslation();
   const onlineHubs = hubs.filter(
     (hub) => hub.connect_state.id === API.HubConnectStateEnum.CONNECTED,
   );
   const selectedUrls =
     !!value && !!value.length ? value : onlineHubs.map((hub) => hub.hub_url);
+
+  const operatorHubs = onlineHubs.filter((hub) => hub.operator);
 
   const beforeUnchecked = () => {
     if (selectedUrls.length === 1) {
@@ -70,6 +76,13 @@ const HubSelectField: React.FC<Props> = ({ hubs, value, onChange, labelledById }
           />
         </div>
       ))}
+      {!!operatorHubs.length && operatorHubs.length < onlineHubs.length && (
+        <Button
+          className="mini"
+          caption={translate('Select operator hubs', t, UI.Modules.SEARCH)}
+          onClick={() => onChange(operatorHubs.map((hub) => hub.hub_url))}
+        />
+      )}
     </fieldset>
   );
 };

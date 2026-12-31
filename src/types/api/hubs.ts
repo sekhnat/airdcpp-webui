@@ -38,6 +38,7 @@ export interface Hub {
   message_counts: ChatMessageCounts;
   encryption: EncryptionInfo | null;
   settings: HubSettings;
+  operator: boolean;
 }
 
 export interface HubCounts {

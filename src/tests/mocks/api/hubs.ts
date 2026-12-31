@@ -46,6 +46,7 @@ export const HubADC1 = {
     use_main_chat_notify: false,
   },
   share_profile: ShareProfile2Base,
+  operator: true,
 };
 
 export const HubADC2 = {
@@ -79,6 +80,7 @@ export const HubADC2 = {
     use_main_chat_notify: false,
   },
   share_profile: ShareProfileDefaultBase,
+  operator: false,
 };
 
 export const HubADC3 = {
@@ -115,6 +117,7 @@ export const HubADC3 = {
     use_main_chat_notify: true,
   },
   share_profile: ShareProfileHiddenBase,
+  operator: false,
 };
 
 export const HubNMDC1 = {
@@ -148,6 +151,7 @@ export const HubNMDC1 = {
     use_main_chat_notify: false,
   },
   share_profile: ShareProfileDefaultBase,
+  operator: false,
 };
 
 export const HubsListResponse = [HubADC1, HubADC2, HubADC3, HubNMDC1];

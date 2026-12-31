@@ -106,7 +106,10 @@
       "hubUrlsName": "Hubs",
       "maxSizeName": "Maximum size",
       "minSizeName": "Minimum size",
-      "sizeLimitsName": "Size limits"
+      "sizeLimitsName": "Size limits",
+      "excludedName": "Excluded words",
+      "maxAgeName": "Maximum age",
+      "freeSlotsOnlyName": "Only users with free slots"
     },
     "actionsCaption": "Actions...",
     "searchActions": "Search actions",
@@ -125,7 +128,12 @@
     "xUsersNicks": "{{count}} user ({{user.nicks}})",
     "xUsersNicks_plural": "{{count}} users ({{user.nicks}})",
     "noResults": "No results found for \"{{searchString}}\"",
-    "noResultsHint": "<0><0>Ensure that you spelled the words correctly</0><1>Use different keywords</1><2>You are searching too frequently (hubs often have a minimum search interval)</2><3>If you never receive results for common search terms, make sure that your connectivity settings are configured properly</3></0>"
+    "noResultsHint": "<0><0>Ensure that you spelled the words correctly</0><1>Use different keywords</1><2>You are searching too frequently (hubs often have a minimum search interval)</2><3>If you never receive results for common search terms, make sure that your connectivity settings are configured properly</3></0>",
+    "days": "Days",
+    "weeks": "Weeks",
+    "months": "Months",
+    "years": "Years",
+    "selectOperatorHubs": "Select operator hubs"
   },
   "share": {
     "table": {

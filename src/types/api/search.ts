@@ -50,6 +50,9 @@ export interface SearchQuery {
   max_size: number | null;
   extensions: string[] | null;
   excluded: string[] | null;
+
+  // Modification time of the oldest allowed item (not included in responses)
+  min_age?: number | null;
 }
 
 export interface SearchInstance {
@@ -62,6 +65,7 @@ export interface SearchInstance {
   result_count: number;
   searches_sent_ago: number;
   query?: SearchQuery;
+  free_slots_only: boolean;
 }
 
 export interface SearchType {

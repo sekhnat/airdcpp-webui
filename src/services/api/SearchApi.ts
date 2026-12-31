@@ -19,6 +19,7 @@ interface SearchData {
   query: Pick<API.SearchQuery, 'pattern'> & Partial<Omit<API.SearchQuery, 'pattern'>>;
   hub_urls: string[] | undefined | null;
   priority: API.PriorityEnum;
+  free_slots_only?: boolean;
 }
 
 export const search = (
