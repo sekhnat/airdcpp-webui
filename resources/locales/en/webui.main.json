@@ -193,8 +193,12 @@
         "createPasswordContent": "Set password for the hub {{item.name}}",
         "removeApprove": "Remove favorite hub",
         "removeReject": "Don't remove",
-        "removeContent": "Are you sure that you want to remove the favorite hub {{item.name}}?"
-      }
+        "removeContent": "Are you sure that you want to remove the favorite hub {{item.name}}?",
+        "removeGroupContent": "Are you sure that you want to remove the group {{item.name}}? The hubs in it will not be removed.",
+        "removeGroupApprove": "Remove group",
+        "removeGroupReject": "Don't remove"
+      },
+      "manageGroups": "Manage groups..."
     },
     "table": {
       "connectState": "State",
@@ -203,7 +207,8 @@
       "nick": "Nick",
       "hasPassword": "Password",
       "hubUrl": "Address",
-      "shareProfile": "Share profile"
+      "shareProfile": "Share profile",
+      "group": "Group"
     },
     "notSet": "Not set",
     "set": "Set",
@@ -238,8 +243,20 @@
       "miscName": "Miscellaneous overrides",
       "useMainChatNotifyName": "Use chat notification",
       "awayMessageName": "Away message",
-      "showJoinsName": "Show joins/parts"
-    }
+      "showJoinsName": "Show joins/parts",
+      "groupName": "Group",
+      "emailName": "Email",
+      "favShowJoinsName": "Show joins/parts of favorite users",
+      "logMainName": "Log main chat",
+      "searchIntervalName": "Minimum search interval (seconds)",
+      "nmdcEncodingName": "Encoding (NMDC hubs)"
+    },
+    "noGroup": "No group",
+    "favoriteHubGroups": "Favorite hub groups",
+    "groupsHelp": "Settings of the group are used for all hubs in it, unless the hub has its own value",
+    "addGroup": "Add group",
+    "editFavoriteHubGroup": "Edit favorite hub group",
+    "addFavoriteHubGroup": "Add favorite hub group"
   },
   "filelists": {
     "new": "Open filelist",

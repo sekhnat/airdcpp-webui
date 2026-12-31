@@ -1,13 +1,11 @@
 import { ConnectivityModeEnum } from './connectivity';
 import { ShareProfileBasic } from './shareprofiles';
 
-export interface FavoriteHubEntryBase {
-  name: string;
-  hub_url: string;
-  hub_description: string | null;
-  auto_connect: boolean;
+// Settings overriding the global ones (null when the default is used)
+export interface HubSettingOverrides {
   nick: string | null;
   user_description: string | null;
+  email: string | null;
   nmdc_encoding: string | null;
   connection_mode_v4: ConnectivityModeEnum | null;
   connection_mode_v6: ConnectivityModeEnum | null;
@@ -16,7 +14,22 @@ export interface FavoriteHubEntryBase {
   show_joins: boolean | null;
   fav_show_joins: boolean | null;
   use_main_chat_notify: boolean | null;
+  log_main: boolean | null;
   away_message: string | null;
+  search_interval: number | null;
+}
+
+export interface FavoriteHubEntryBase extends HubSettingOverrides {
+  name: string;
+  hub_url: string;
+  hub_description: string | null;
+  auto_connect: boolean;
+  group: string | null;
+}
+
+export interface FavoriteHubGroup extends HubSettingOverrides {
+  id: string;
+  name: string;
 }
 
 /*export const enum FavoriteHubConnectStateEnum {

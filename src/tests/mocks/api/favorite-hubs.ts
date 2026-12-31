@@ -28,6 +28,9 @@ export const FavoriteHubAdcConnectedResponse = {
   show_joins: null,
   use_main_chat_notify: null,
   user_description: '',
+  email: '',
+  search_interval: null,
+  group: '',
 };
 
 export const FavoriteHubAdcConnectingResponse = {
@@ -58,6 +61,9 @@ export const FavoriteHubAdcConnectingResponse = {
   show_joins: null,
   use_main_chat_notify: null,
   user_description: '',
+  email: '',
+  search_interval: null,
+  group: '',
 };
 
 export const FavoriteHubAdcDisconnectedResponse = {
@@ -88,6 +94,9 @@ export const FavoriteHubAdcDisconnectedResponse = {
   show_joins: null,
   use_main_chat_notify: null,
   user_description: '',
+  email: '',
+  search_interval: null,
+  group: '',
 };
 
 export const HubNMDCConnected = {
@@ -118,6 +127,9 @@ export const HubNMDCConnected = {
   show_joins: true,
   use_main_chat_notify: false,
   user_description: '',
+  email: '',
+  search_interval: null,
+  group: '',
 };
 
 export const FavoriteHubListResponse = [
@@ -126,3 +138,24 @@ export const FavoriteHubListResponse = [
   FavoriteHubAdcDisconnectedResponse,
   HubNMDCConnected,
 ];
+
+export const FavoriteHubGroupResponse = {
+  away_message: '',
+  connection_ip_v4: '',
+  connection_ip_v6: '',
+  connection_mode_v4: null,
+  connection_mode_v6: null,
+  email: 'group@example.com',
+  fav_show_joins: null,
+  id: 'C5HMPSV2L7EW4GZBTG6H4MUPKGQLAZUAGZNACHY',
+  log_main: true,
+  name: 'Test group',
+  nick: '',
+  nmdc_encoding: '',
+  search_interval: 30,
+  show_joins: null,
+  use_main_chat_notify: null,
+  user_description: '',
+};
+
+export const FavoriteHubGroupListResponse = [FavoriteHubGroupResponse];

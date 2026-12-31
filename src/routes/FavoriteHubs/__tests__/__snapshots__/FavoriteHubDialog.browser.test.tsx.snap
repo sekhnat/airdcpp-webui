@@ -9,10 +9,16 @@ exports[`FavoriteHubDialog > should create new 1`] = `
     "connection_ip_v6": null,
     "connection_mode_v4": null,
     "connection_mode_v6": null,
+    "email": null,
+    "fav_show_joins": null,
+    "group": null,
     "hub_description": null,
     "hub_url": "adcs://example.com:1511",
+    "log_main": null,
     "name": "Hub name",
     "nick": null,
+    "nmdc_encoding": null,
+    "search_interval": null,
     "share_profile": null,
     "show_joins": null,
     "use_main_chat_notify": null,
@@ -26,7 +32,10 @@ exports[`FavoriteHubDialog > should create new 1`] = `
 exports[`FavoriteHubDialog > should update existing 1`] = `
 {
   "data": {
+    "email": "test@example.com",
+    "group": "Test group",
     "name": "Updated name",
+    "search_interval": 60,
   },
   "method": "PATCH",
   "path": "favorite_hubs/703302715",

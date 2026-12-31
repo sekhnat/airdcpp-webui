@@ -26,24 +26,15 @@ import * as API from '@/types/api';
 import * as UI from '@/types/ui';
 
 import { FavoriteHubEntry } from '@/types/api';
-import { IndeterminateCheckboxField } from '@/components/form/fields/IndeterminateCheckboxField';
+import {
+  fromHubSettingsFormValue,
+  HubSettingFields,
+  HubSettingsFormValue,
+  setHubSettingFieldOptions,
+  toHubSettingsFormValue,
+} from './HubSettingFields';
 import { profileToEnumValue } from '@/utils/ShareProfileUtils';
 import { Formatter, useFormatter } from '@/context/FormatterContext';
-
-const ConnectivityModeOptions: API.SettingEnumOption[] = [
-  {
-    id: API.ConnectivityModeEnum.DISABLED,
-    name: 'Disabled',
-  },
-  {
-    id: API.ConnectivityModeEnum.ACTIVE_MODE,
-    name: 'Active mode',
-  },
-  {
-    id: API.ConnectivityModeEnum.PASSIVE_MODE,
-    name: 'Passive mode',
-  },
-];
 
 const Fields: UI.FormFieldDefinition[] = [
   {
@@ -76,107 +67,26 @@ const Fields: UI.FormFieldDefinition[] = [
         optional: true,
       },
       {
+        key: 'group',
+        title: 'Group',
+        type: API.SettingTypeEnum.STRING,
+        optional: true,
+      },
+      {
         key: 'auto_connect',
         title: 'Auto connect',
         type: API.SettingTypeEnum.BOOLEAN,
       },
     ],
   },
-  {
-    key: 'user',
-    title: 'User setting overrides',
-    type: API.SettingTypeEnum.STRUCT,
-    definitions: [
-      {
-        key: 'nick',
-        title: 'Nick',
-        type: API.SettingTypeEnum.STRING,
-        optional: true,
-      },
-      {
-        key: 'user_description',
-        title: 'User description',
-        type: API.SettingTypeEnum.STRING,
-        optional: true,
-      },
-    ],
-  },
-  {
-    key: 'connectivityV4',
-    title: 'Connectivity setting overrides (IPv4)',
-    type: API.SettingTypeEnum.STRUCT,
-    definitions: [
-      {
-        key: 'connection_mode_v4',
-        title: 'Connectivity mode',
-        type: API.SettingTypeEnum.NUMBER,
-        optional: true,
-        options: ConnectivityModeOptions,
-      },
-      {
-        key: 'connection_ip_v4',
-        title: 'IP address',
-        type: API.SettingTypeEnum.STRING,
-        optional: true,
-      },
-    ],
-  },
-  {
-    key: 'connectivityV6',
-    title: 'Connectivity setting overrides (IPv6)',
-    type: API.SettingTypeEnum.STRUCT,
-    definitions: [
-      {
-        key: 'connection_mode_v6',
-        title: 'Connectivity mode',
-        type: API.SettingTypeEnum.NUMBER,
-        optional: true,
-        options: ConnectivityModeOptions,
-      },
-      {
-        key: 'connection_ip_v6',
-        title: 'IP address',
-        type: API.SettingTypeEnum.STRING,
-        optional: true,
-      },
-    ],
-  },
-  {
-    key: 'misc',
-    title: 'Miscellaneous overrides',
-    type: API.SettingTypeEnum.STRUCT,
-    definitions: [
-      {
-        key: 'use_main_chat_notify',
-        title: 'Use chat notification',
-        type: API.SettingTypeEnum.BOOLEAN,
-        optional: true,
-      },
-      {
-        key: 'show_joins',
-        title: 'Show joins/parts',
-        type: API.SettingTypeEnum.BOOLEAN,
-        optional: true,
-      },
-      {
-        key: 'away_message',
-        title: 'Away message',
-        type: API.SettingTypeEnum.TEXT,
-        optional: true,
-      },
-    ],
-  },
+  ...HubSettingFields,
 ];
 
-interface Entry extends UI.FormValueMap {
+interface Entry extends HubSettingsFormValue {
   generic: Pick<
     FavoriteHubEntry,
-    'name' | 'hub_url' | 'hub_description' | 'auto_connect' | 'share_profile'
+    'name' | 'hub_url' | 'hub_description' | 'auto_connect' | 'share_profile' | 'group'
   >;
-  user: Pick<FavoriteHubEntry, 'nick' | 'user_description'>;
-  connectivityV4: Pick<FavoriteHubEntry, 'connection_mode_v4' | 'connection_ip_v4'>;
-  connectivityV6: Pick<FavoriteHubEntry, 'connection_mode_v6' | 'connection_ip_v6'>;
-  misc: Pick<FavoriteHubEntry, 'use_main_chat_notify' | 'show_joins' | 'away_message'>;
 }
 
 const toFormEntry = (entry?: API.FavoriteHubEntry): Entry | undefined => {
@@ -186,10 +96,7 @@ const toFormEntry = (entry?: API.FavoriteHubEntry): Entry | undefined => {
 
   return {
     generic: entry,
-    user: entry,
-    connectivityV4: entry,
-    connectivityV6: entry,
-    misc: entry,
+    ...toHubSettingsFormValue(entry),
   };
 };
 
@@ -198,10 +105,7 @@ const toFavoriteHub = (
 ): RecursivePartial<API.FavoriteHubEntry> => {
   return {
     ...entry.generic,
-    ...entry.user,
-    ...entry.connectivityV4,
-    ...entry.connectivityV6,
-    ...entry.misc,
+    ...fromHubSettingsFormValue(entry),
   };
 };
 
@@ -226,6 +130,7 @@ interface FavoriteHubDialogProps {
 
 interface DataProps {
   hubEntry?: API.FavoriteHubEntry;
+  groups: API.FavoriteHubGroup[];
 }
 
 type Props = FavoriteHubDialogProps &
@@ -233,7 +138,13 @@ type Props = FavoriteHubDialogProps &
   ShareProfileDecoratorChildProps &
   ModalRouteDecoratorChildProps;
 
-const FavoriteHubDialog: React.FC<Props> = ({ hubEntry, favT, profiles, socket }) => {
+const FavoriteHubDialog: React.FC<Props> = ({
+  hubEntry,
+  groups,
+  favT,
+  profiles,
+  socket,
+}) => {
   const formatter = useFormatter();
 
   const formValue = useMemo<Entry | undefined>(() => toFormEntry(hubEntry), []);
@@ -301,19 +212,17 @@ const FavoriteHubDialog: React.FC<Props> = ({ hubEntry, favT, profiles, socket }
         options: getFieldProfiles(profiles, hubUrl, formatter),
         transformer: intTransformer,
       });
-    } else if (id === 'connection_mode_v4' || id === 'connection_mode_v6') {
+    } else if (id === 'group') {
       Object.assign(fieldOptions, {
-        nullOption,
-        transformer: intTransformer,
-      });
-    } else if (id === 'use_main_chat_notify' || id === 'show_joins') {
-      Object.assign(fieldOptions, {
-        template: IndeterminateCheckboxField,
-        transformer: {
-          format: (value: boolean | null) => (value === undefined ? null : value),
-          parse: (value: boolean | null) => value,
+        nullOption: {
+          value: '',
+          text: favT.translate('No group'),
         },
+        factory: t.form.Select,
+        options: groups.map(({ name }) => ({ value: name, text: name })),
       });
+    } else {
+      setHubSettingFieldOptions(id, fieldOptions, nullOption);
     }
   };
 
@@ -342,6 +251,7 @@ const FavoriteHubDialog: React.FC<Props> = ({ hubEntry, favT, profiles, socket }
 export default ModalRouteDecorator<FavoriteHubDialogProps>(
   ShareProfileDecorator(FavoriteHubDialog, true, {
     urls: {
+      groups: FavoriteHubConstants.GROUPS_URL,
       hubEntry: ({ params }, socket) => {
         if (!params.entryId) {
           return Promise.resolve(undefined);

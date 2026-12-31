@@ -18,6 +18,8 @@ import FavoriteHubConstants from '@/constants/FavoriteHubConstants';
 import {
   MOCK_FAVORITE_HUB_ID,
   FavoriteHubAdcDisconnectedResponse,
+  FavoriteHubGroupListResponse,
+  FavoriteHubGroupResponse,
 } from '@/tests/mocks/api/favorite-hubs';
 import { setInputFieldValues, setupUserEvent } from '@/tests/helpers/test-form-helpers';
 import { initCommonDataMocks } from '@/tests/mocks/mock-data-common';
@@ -50,6 +52,12 @@ describe('FavoriteHubDialog', () => {
       'GET',
       `${FavoriteHubConstants.HUBS_URL}/${MOCK_FAVORITE_HUB_ID}`,
       FavoriteHubAdcDisconnectedResponse,
+    );
+
+    server.addRequestHandler(
+      'GET',
+      FavoriteHubConstants.GROUPS_URL,
+      FavoriteHubGroupListResponse,
     );
 
     // Listeners
@@ -131,7 +139,13 @@ describe('FavoriteHubDialog', () => {
       { userEvent, getByLabelText },
       {
         Name: 'Updated name',
+        'Email (optional)': 'test@example.com',
+        'Minimum search interval (seconds) (optional)': '60',
       },
+    );
+    await userEvent.selectOptions(
+      getByLabelText('Group (optional)'),
+      FavoriteHubGroupResponse.name,
     );
 
     await modalController.closeDialogButton('Save');

@@ -2,6 +2,8 @@ import * as React from 'react';
 
 import FavoriteHubStore from '@/stores/views/FavoriteHubStore';
 import FavoriteHubDialog from './FavoriteHubDialog';
+import FavoriteHubGroupsDialog from './FavoriteHubGroupsDialog';
+import FavoriteHubGroupDialog from './FavoriteHubGroupDialog';
 
 import VirtualTable from '@/components/table/VirtualTable';
 import { Column } from 'fixed-data-table-2';
@@ -140,6 +142,13 @@ const FavoriteHubs: React.FC = () => {
             ) : undefined
           }
         />
+        <Column
+          name="Group"
+          width={100}
+          columnKey="group"
+          flexGrow={1}
+          hideWidth={1000}
+        />
         <Column name="Share profile" width={100} columnKey="share_profile" flexGrow={1} />
         <Column name="Nick" width={100} columnKey="nick" flexGrow={1} />
         <Column
@@ -150,6 +159,8 @@ const FavoriteHubs: React.FC = () => {
         />
       </VirtualTable>
       <FavoriteHubDialog favT={favT} />
+      <FavoriteHubGroupsDialog favT={favT} />
+      <FavoriteHubGroupDialog favT={favT} />
     </>
   );
 };

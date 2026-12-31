@@ -30,6 +30,18 @@ export const FavoriteHubCreateAction = {
   handler: handleCreate,
 };
 
+const handleManageGroups: UI.ActionHandler<undefined> = ({ navigate }) => {
+  navigate('/favorite-hubs/groups');
+};
+
+export const FavoriteHubManageGroupsAction = {
+  id: 'manageGroups',
+  displayName: 'Manage groups...',
+  access: API.AccessEnum.FAVORITE_HUBS_EDIT,
+  icon: IconConstants.FOLDER,
+  handler: handleManageGroups,
+};
+
 export const FavoriteHubEditAction = {
   id: 'edit',
   displayName: 'Edit',
@@ -53,6 +65,7 @@ export const FavoriteHubRemoveAction = {
 
 const FavoriteHubCreateActions: UI.ActionListType<undefined> = {
   create: FavoriteHubCreateAction,
+  manageGroups: FavoriteHubManageGroupsAction,
 };
 
 const FavoriteHubEditActions: UI.ActionListType<API.FavoriteHubEntry> = {

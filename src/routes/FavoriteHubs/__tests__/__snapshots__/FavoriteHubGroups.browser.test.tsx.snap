@@ -1,0 +1,35 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Favorite hub groups > should create groups 1`] = `
+{
+  "data": {
+    "away_message": null,
+    "connection_ip_v4": null,
+    "connection_ip_v6": null,
+    "connection_mode_v4": null,
+    "connection_mode_v6": null,
+    "email": null,
+    "fav_show_joins": null,
+    "log_main": null,
+    "name": "New group",
+    "nick": "group nick",
+    "nmdc_encoding": null,
+    "search_interval": null,
+    "show_joins": null,
+    "use_main_chat_notify": null,
+    "user_description": null,
+  },
+  "method": "POST",
+  "path": "favorite_hubs/groups",
+}
+`;
+
+exports[`Favorite hub groups > should edit groups 1`] = `
+{
+  "data": {
+    "name": "Renamed",
+  },
+  "method": "PATCH",
+  "path": "favorite_hubs/groups/C5HMPSV2L7EW4GZBTG6H4MUPKGQLAZUAGZNACHY",
+}
+`;
