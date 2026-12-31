@@ -40,7 +40,8 @@ export interface ActionHandlerDecoratorChildProps<
 interface HandleAction<
   ItemDataT extends UI.ActionDataValueType,
   EntityT extends UI.ActionEntityValueType,
-> extends UI.ActionHandlerProps {
+>
+  extends UI.ActionHandlerProps {
   actionData: ActionData<ItemDataT, EntityT>;
   confirmData: boolean | string | undefined;
   closeModal: ModalCloseContext | undefined;

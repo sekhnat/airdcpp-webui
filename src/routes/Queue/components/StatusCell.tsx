@@ -37,7 +37,7 @@ const getProgressStatusClass = (
 const StatusCell: React.FC<
   RowWrapperCellChildProps<API.QueueBundleStatus, API.QueueBundle>
 > = ({ cellData, rowDataGetter, t }) => {
-  const { formatDateTime } = useFormatter();
+  const { formatShortDateTime } = useFormatter();
   if (cellData!.failed && cellData?.id !== API.QueueBundleStatusEnum.DOWNLOAD_ERROR) {
     // There isn't much space for other information
     return <span className="error">{cellData!.str}</span>;
@@ -53,7 +53,7 @@ const StatusCell: React.FC<
   ) {
     caption = getModuleT(t!, UI.Modules.QUEUE).t('pausedUntil', {
       defaultValue: 'Paused until {{time}}',
-      replace: { time: formatDateTime(rowData.resume_time) },
+      replace: { time: formatShortDateTime(rowData.resume_time) },
     });
   }
 

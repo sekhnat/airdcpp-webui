@@ -591,13 +591,13 @@
       "high": "High",
       "highest": "Highest",
       "auto": "Auto",
-      "custom": "Custom...",
       "pauseFor": "Pause for",
       "setPriority": "Set priority",
       "downloadFilesInOrder": "Download files in order",
       "dropSlowSources": "Drop slow sources",
       "removeOfflineSources": "Remove offline sources",
-      "recheckIntegrity": "Recheck integrity"
+      "recheckIntegrity": "Recheck integrity",
+      "pauseForCustomTime": "Pause for custom time..."
     },
     "paused": "Paused",
     "lowest": "Lowest",

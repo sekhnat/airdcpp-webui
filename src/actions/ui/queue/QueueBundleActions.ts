@@ -172,7 +172,7 @@ export const QueueBundleForceShareAction = {
 
 export const QueueBundlePauseCustomAction = {
   id: 'pauseCustom',
-  displayName: 'Custom...',
+  displayName: 'Pause for custom time...',
   access: API.AccessEnum.QUEUE_EDIT,
   filter: itemNotFinished,
   input: {

@@ -152,6 +152,15 @@ const formatShortDate = (time: number) => {
   return Moment.unix(time).format('YYYY-MM-DD');
 };
 
+// Short format for nearby times (without the year)
+const formatShortDateTime = (time: number) => {
+  if (time === 0) {
+    return '';
+  }
+
+  return Moment.unix(time).format('MMM D LT');
+};
+
 // http://momentjs.com/docs/#/displaying/to/
 const formatAbbreviatedDuration = (time: number) => {
   const now = Moment();
@@ -225,6 +234,7 @@ export const createFormatter = (i18n: i18n) => {
     formatRelativeTime,
     formatDateTime,
     formatShortDate,
+    formatShortDateTime,
     formatAbbreviatedDuration,
     formatTimestamp,
     formatSeconds,
