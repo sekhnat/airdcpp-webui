@@ -38,6 +38,50 @@ export const filelistDownloadHandler: UI.DownloadHandler<API.FilelistItem> = (
   return socket.post(FilelistConstants.DIRECTORY_DOWNLOADS_URL, directoryData);
 };
 
+const MAX_SEARCH_RESULTS = 100;
+
+// Returns paths of the directories containing matching items
+export const searchFilelist = (
+  filelist: API.FilelistSession,
+  pattern: string,
+  socket: APISocket,
+) => {
+  return socket.post<API.FilelistSearchResponse>(
+    `${FilelistConstants.SESSIONS_URL}/${filelist.id}/search`,
+    {
+      query: { pattern },
+      options: { max_results: MAX_SEARCH_RESULTS },
+    },
+  );
+};
+
+// Removes files that exist in the other list
+export const diffFilelist = (
+  filelist: API.FilelistSession,
+  compareTo: { share_profile: number } | { filelist_id: string },
+  socket: APISocket,
+) => {
+  return socket.post(`${FilelistConstants.SESSIONS_URL}/${filelist.id}/diff`, compareTo);
+};
+
+export const reloadFilelist = (filelist: API.FilelistSession, socket: APISocket) => {
+  return socket.post(`${FilelistConstants.SESSIONS_URL}/${filelist.id}/reload`);
+};
+
+export const matchFilelistQueue = (
+  user: { cid: string; hub_url?: string },
+  directory: string | undefined,
+  socket: APISocket,
+) => {
+  return socket.post(FilelistConstants.MATCH_QUEUE_URL, {
+    user: {
+      cid: user.cid,
+      hub_url: user.hub_url,
+    },
+    directory,
+  });
+};
+
 export const changeFilelistHubUrl = (
   filelist: API.FilelistSession,
   hubUrl: string,

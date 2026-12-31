@@ -327,6 +327,91 @@ describe('Filelists', () => {
     await filelist1Mocks.table.waitStopped();
   });
 
+  test('should search from the list', async () => {
+    const baseUrl = `${FilelistConstants.SESSIONS_URL}/${FilelistLoadedResponse.id}`;
+    const paths = ['/First/', '/Second/Child/'];
+
+    const onSearch = vi.fn();
+    server.addRequestHandler(
+      'POST',
+      `${baseUrl}/search`,
+      { paths, timed_out: false },
+      onSearch,
+    );
+
+    const onChangeDirectory = vi.fn();
+    server.addRequestHandler(
+      'POST',
+      `${baseUrl}/directory`,
+      undefined,
+      onChangeDirectory,
+    );
+
+    const renderResult = await renderLayout();
+    const { findByRole, findByText, findByPlaceholderText, filelist1Mocks } =
+      renderResult;
+    const { router, userEvent } = renderResult;
+
+    await userEvent.type(
+      await findByPlaceholderText('Search from the list...'),
+      'test{Enter}',
+    );
+    await waitExpectRequestToMatchSnapshot(onSearch);
+
+    // The first result should be opened automatically
+    await findByText('1 / 2');
+    await waitFor(() => expect(onChangeDirectory).toHaveBeenCalledTimes(1));
+    expect(onChangeDirectory.mock.calls[0][0].data.list_path).toEqual(paths[0]);
+    expect(await findByRole('button', { name: 'Previous result' })).toBeDisabled();
+
+    await userEvent.click(await findByRole('button', { name: 'Next result' }));
+    await findByText('2 / 2');
+    await waitFor(() => expect(onChangeDirectory).toHaveBeenCalledTimes(2));
+    expect(onChangeDirectory.mock.calls[1][0].data.list_path).toEqual(paths[1]);
+    expect(await findByRole('button', { name: 'Next result' })).toBeDisabled();
+
+    await navigateToUrl('/', router);
+    await filelist1Mocks.table.waitStopped();
+  });
+
+  test('should compare full lists', async () => {
+    installShareProfileMocks(server);
+
+    const baseUrl = `${FilelistConstants.SESSIONS_URL}/${FilelistLoadedResponse.id}`;
+    const onDiff = vi.fn();
+    server.addRequestHandler('POST', `${baseUrl}/diff`, undefined, onDiff);
+    const onReload = vi.fn();
+    server.addRequestHandler('POST', `${baseUrl}/reload`, undefined, onReload);
+
+    const renderResult = await renderLayout();
+    const { findByText, queryByText, filelist1Mocks, mockStoreListeners, router } =
+      renderResult;
+
+    // Not available for partial lists
+    await findByText(FilelistRootItemsList.items[0].name);
+    expect(queryByText('Compare')).toBeNull();
+
+    mockStoreListeners.filelist.updated.fire(
+      { partial_list: false },
+      FilelistLoadedResponse.id,
+    );
+
+    // The dropdown doesn't react to clicks while it's still being mounted
+    await findByText('Compare');
+    await new Promise((resolve) => setTimeout(resolve, 200));
+
+    await openMenu('Compare', renderResult);
+    await clickMenuItem(`Own share: ${ShareProfile2.str}`, renderResult);
+    await waitExpectRequestToMatchSnapshot(onDiff);
+
+    await openMenu('Compare', renderResult);
+    await clickMenuItem('Show all files', renderResult);
+    await waitFor(() => expect(onReload).toHaveBeenCalledTimes(1));
+
+    await navigateToUrl('/', router);
+    await filelist1Mocks.table.waitStopped();
+  });
+
   describe('downloads', () => {
     test('should download files', async () => {
       // Download handler

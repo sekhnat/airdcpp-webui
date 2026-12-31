@@ -59,7 +59,7 @@ const NameCell: React.FC<NameCellProps> = ({
       <TableActionMenu
         actions={FilelistItemActionMenu}
         itemData={rowDataGetter}
-        ids={['refreshShare', 'details']}
+        ids={['refreshShare', 'matchQueue', 'details']}
         entity={filelist}
       />
     </FileDownloadCell>

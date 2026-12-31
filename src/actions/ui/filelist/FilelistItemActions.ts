@@ -5,6 +5,7 @@ import IconConstants from '@/constants/IconConstants';
 import * as API from '@/types/api';
 import * as UI from '@/types/ui';
 import { refreshVirtual } from '@/services/api/ShareApi';
+import { matchFilelistQueue } from '@/services/api/FilelistApi';
 
 type Filter = UI.ActionFilter<API.FilelistItem, API.FilelistSession>;
 
@@ -15,6 +16,7 @@ const isPartialList: Filter = ({ entity }) => entity.partial_list;
 const isDirectory: Filter = ({ itemData }) => itemData.type.id === 'directory';
 
 const filterReload: Filter = (data) => isPartialList(data) && isDirectory(data);
+const filterMatchQueue: Filter = (data) => !isMe(data) && isDirectory(data);
 const filterDetails: Filter = (data) => !isRoot(data);
 
 // Handlers
@@ -33,6 +35,10 @@ const handleRefreshShare: Handler = ({ itemData, socket }) => {
 
 const handleItemDetails: Handler = ({ itemData, navigate }) => {
   navigate(`item/${itemData.id}`);
+};
+
+const handleMatchQueue: Handler = ({ itemData, entity: session, socket }) => {
+  return matchFilelistQueue(session.user, itemData.path, socket);
 };
 
 // Actions
@@ -54,6 +60,18 @@ export const FilelistItemRefreshShareAction = {
   handler: handleRefreshShare,
 };
 
+export const FilelistItemMatchQueueAction = {
+  id: 'matchQueue',
+  displayName: 'Match queue',
+  access: API.AccessEnum.QUEUE_EDIT,
+  icon: IconConstants.QUEUE_COLORED,
+  filter: filterMatchQueue,
+  handler: handleMatchQueue,
+  notifications: {
+    onSuccess: 'The filelist will be matched against the queue',
+  },
+};
+
 export const FilelistItemDetailsAction = {
   id: 'details',
   displayName: 'Details',
@@ -65,6 +83,7 @@ export const FilelistItemDetailsAction = {
 const FilelistItemActions: UI.ActionListType<API.FilelistItem, API.FilelistSession> = {
   reloadDirectory: FilelistItemReloadDirectoryAction,
   refreshShare: FilelistItemRefreshShareAction,
+  matchQueue: FilelistItemMatchQueueAction,
   details: FilelistItemDetailsAction,
 };
 

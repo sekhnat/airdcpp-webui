@@ -13,6 +13,11 @@ export interface FilelistSession {
   total_size: number;
 }
 
+export interface FilelistSearchResponse {
+  paths: string[];
+  timed_out: boolean;
+}
+
 export interface FilelistItem {
   id: number;
   name: string;

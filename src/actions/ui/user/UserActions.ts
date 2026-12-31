@@ -9,6 +9,7 @@ import { HubUserFlag } from '@/types/api';
 import { MENU_DIVIDER } from '@/constants/ActionConstants';
 import { PrivateChatAPIActions } from '@/actions/store/PrivateChatActions';
 import { FilelistAPIActions } from '@/actions/store/FilelistActions';
+import { matchFilelistQueue } from '@/services/api/FilelistApi';
 
 export interface ActionUserData {
   id: string | API.HintedUserBase;
@@ -45,6 +46,20 @@ const handleBrowse: Handler = ({ itemData: userData, ...other }) => {
   };
 
   return FilelistAPIActions.createRemoteSession(createData, other);
+};
+
+const handleBrowseFull: Handler = ({ itemData: userData, ...other }) => {
+  const createData = {
+    user: userData.user,
+    path: userData.directory,
+    fullList: true,
+  };
+
+  return FilelistAPIActions.createRemoteSession(createData, other);
+};
+
+const handleMatchQueue: Handler = ({ itemData: userData, socket }) => {
+  return matchFilelistQueue(userData.user, undefined, socket);
 };
 
 const handleIgnore: Handler = ({ itemData: userData, socket }) => {
@@ -97,6 +112,28 @@ export const UserBrowseAction = {
   filter: checkFlags,
   icon: IconConstants.FILELIST,
   handler: handleBrowse,
+};
+
+export const UserBrowseFullAction = {
+  id: 'browseFull',
+  displayName: 'Browse share (full list)',
+  access: API.AccessEnum.FILELISTS_EDIT,
+  filter: checkFlags,
+  icon: IconConstants.FILELIST,
+  handler: handleBrowseFull,
+};
+
+export const UserMatchQueueAction = {
+  id: 'matchQueue',
+  displayName: 'Match queue',
+  access: API.AccessEnum.QUEUE_EDIT,
+  filter: checkFlags,
+  icon: IconConstants.QUEUE_COLORED,
+  handler: handleMatchQueue,
+  notifications: {
+    onSuccess: 'The filelist of {{item.nicks}} will be matched against the queue',
+    itemConverter: NicksUnifier,
+  },
 };
 
 export const UserIgnoreAction = {
@@ -167,6 +204,8 @@ export const UserGrantWeekAction = {
 const UserActions: UI.ActionListType<ActionUserData> = {
   message: UserMessageAction,
   browse: UserBrowseAction,
+  browseFull: UserBrowseFullAction,
+  matchQueue: UserMatchQueueAction,
   divider: MENU_DIVIDER,
   ignore: UserIgnoreAction,
   unignore: UserUnignoreAction,

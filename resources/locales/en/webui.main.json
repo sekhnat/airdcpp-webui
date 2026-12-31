@@ -267,8 +267,24 @@
       "reload": "Reload",
       "refreshInShare": "Refresh in share",
       "close": "Close",
-      "details": "Details"
-    }
+      "details": "Details",
+      "matchQueue": "Match queue",
+      "notifications": {
+        "matchQueueItemSuccess": "The filelist will be matched against the queue"
+      }
+    },
+    "searchFromTheList": "Search from the list...",
+    "search": "Search",
+    "noResultsFound": "No results found",
+    "searchTimedOut": "The user did not respond to the search",
+    "searchFailed": "Search failed",
+    "previousResult": "Previous result",
+    "nextResult": "Next result",
+    "compare": "Compare",
+    "hideFilesThatExistIn": "Hide files that exist in",
+    "ownShare": "Own share",
+    "noOtherFullFilelistsAreOpen": "No other full filelists are open",
+    "showAllFiles": "Show all files"
   },
   "common": {
     "actions": {
@@ -300,7 +316,8 @@
         "copyTTHSuccess": "TTH was copied to clipboard",
         "copyMagnetSuccess": "Magnet link was copied to clipboard",
         "copySuccess": "Text was copied to clipboard",
-        "grantHourUserSuccess": "Granted slot for user {{item.nicks}}"
+        "grantHourUserSuccess": "Granted slot for user {{item.nicks}}",
+        "matchQueueUserSuccess": "The filelist of {{item.nicks}} will be matched against the queue"
       },
       "grantExtraSlot10Min": "Grant extra slot (10 min)",
       "grantExtraSlotHour": "Grant extra slot (hour)",
@@ -313,7 +330,9 @@
         "shutdownSystemApprove": "Continue and shut down",
         "shutdownSystemReject": "Cancel",
         "shutdownSystemContent": "Are you sure that you wish to shut down the application?"
-      }
+      },
+      "browseShareFullList": "Browse share (full list)",
+      "matchQueue": "Match queue"
     },
     "units": {
       "b": "B",

@@ -10,6 +10,8 @@ import * as UI from '@/types/ui';
 
 import { FilelistItemGetter } from './item-info-dialog';
 import FilelistItemTable from './FilelistItemTable';
+import FilelistSearch from './FilelistSearch';
+import FilelistCompareMenu, { isComparable } from './FilelistCompareMenu';
 import { filelistDownloadHandler } from '@/services/api/FilelistApi';
 import MenuConstants from '@/constants/MenuConstants';
 import { Location, useBlocker } from 'react-router';
@@ -101,6 +103,16 @@ const ListBrowser: React.FC<ListBrowserProps> = (props) => {
         entityId={filelist.id}
         sectionProps={noMouseFocusProps}
       />
+      <div className="filelist-toolbar" key={filelist.id}>
+        <FilelistSearch
+          filelist={filelist}
+          sessionT={sessionT}
+          onChangeDirectory={handleClickDirectory}
+        />
+        {isComparable(filelist) && (
+          <FilelistCompareMenu filelist={filelist} sessionT={sessionT} />
+        )}
+      </div>
       <FilelistItemTable
         filelist={filelist}
         sessionT={sessionT}

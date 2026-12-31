@@ -2,6 +2,7 @@ import FilelistConstants from '@/constants/FilelistConstants';
 
 import { APISocket } from '@/services/SocketService';
 
+import NotificationActions from '@/actions/NotificationActions';
 import SessionActionDecorator from './decorators/SessionActionDecorator';
 import { getFilePath } from '@/utils/FileUtils';
 
@@ -18,6 +19,9 @@ import { SessionCreatorDecorator } from './decorators/SessionCreatorDecorator';
 interface CreateRemoteSessionData {
   user: UI.ActionUserType;
   path?: string;
+
+  // Download the full list instead of loading the content while browsing
+  fullList?: boolean;
 }
 
 const createRemoteSession = SessionCreatorDecorator<
@@ -27,7 +31,15 @@ const createRemoteSession = SessionCreatorDecorator<
   existingSessionGetter: ({ user }, sessionStore) =>
     sessionStore.filelists.getSession(user.cid),
   sectionUrlPath: '/filelists',
-  onExists: (session, { user, path = '/' }, socket) => {
+  onExists: (session, { user, path = '/', fullList }, socket) => {
+    if (fullList && session.partial_list) {
+      NotificationActions.info({
+        title: session.user.nicks,
+        message:
+          'A partial filelist is open already, close it first in order to open the full list',
+      });
+    }
+
     if (user.hub_url && session.user.hub_url !== user.hub_url) {
       changeFilelistHubUrl(session, user.hub_url, socket);
     }
@@ -38,7 +50,7 @@ const createRemoteSession = SessionCreatorDecorator<
     }
   },
   createHandler: (data, socket) => {
-    const { user, path = '/' } = data;
+    const { user, path = '/', fullList } = data;
     const directory = getFilePath(path);
     return socket.post<API.FilelistSession>(FilelistConstants.SESSIONS_URL, {
       user: {
@@ -46,6 +58,7 @@ const createRemoteSession = SessionCreatorDecorator<
         hub_url: user.hub_url,
       },
       directory,
+      ...(!!fullList && { full_list: true }),
     });
   },
 });
