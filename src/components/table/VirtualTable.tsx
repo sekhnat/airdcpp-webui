@@ -17,6 +17,7 @@ declare module 'fixed-data-table-2' {
   export interface ColumnProps {
     name: string;
     hideWidth?: number;
+    sortable?: boolean; // Defaults to true
     renderCondition?: (cellData: any, rowData: any) => boolean;
   }
 }

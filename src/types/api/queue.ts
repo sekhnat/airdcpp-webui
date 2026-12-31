@@ -12,6 +12,12 @@ export interface QueueSource {
   last_speed: number;
 }
 
+export interface QueueBadSource {
+  id: string;
+  user: HintedUser;
+  error: string;
+}
+
 export interface QueueBundleSource extends QueueSource {
   files: number;
   size: number;
@@ -94,6 +100,9 @@ export interface QueueBundle extends QueueItemBase {
   target: string;
   type: FileItemType;
   status: QueueBundleStatus;
+  resume_time: number;
+  sequential: boolean;
+  slow_disconnect: boolean;
 }
 
 export interface QueueFileBundleDownloadData extends DownloadData {

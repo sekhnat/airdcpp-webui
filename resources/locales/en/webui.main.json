@@ -332,7 +332,8 @@
         "shutdownSystemContent": "Are you sure that you wish to shut down the application?"
       },
       "browseShareFullList": "Browse share (full list)",
-      "matchQueue": "Match queue"
+      "matchQueue": "Match queue",
+      "extraSlots": "Extra slots"
     },
     "units": {
       "b": "B",
@@ -544,13 +545,42 @@
         "removeFileApprove": "Remove file",
         "removeFileReject": "Don't remove",
         "removeFileContent": "Are you sure that you want to remove the file {{item.name}}?",
-        "removeFileCheckbox": "Remove on disk"
+        "removeFileCheckbox": "Remove on disk",
+        "pauseCustomBundleApprove": "Pause",
+        "pauseCustomBundleContent": "Pause the bundle {{item.name}} for the given number of hours",
+        "pauseCustomBundlePlaceholder": "Hours",
+        "removeBulkApprove": "Remove bundles",
+        "removeBulkReject": "Don't remove",
+        "removeBulkContent": "Are you sure that you want to remove {{item.bundles.length}} bundles?",
+        "removeBulkCheckbox": "Remove finished files"
       },
       "notifications": {
         "removeFileSuccess": "File {{item.name}} was removed from queue",
         "removeCompletedSuccess": "{{result.count}} completed bundles were removed",
-        "searchAlternatesBundleSuccess": "The bundle {{item.name}} was searched for alternates"
-      }
+        "searchAlternatesBundleSuccess": "The bundle {{item.name}} was searched for alternates",
+        "removeOfflineSourcesBundleSuccess": "{{result.count}} sources were removed",
+        "removeOfflineSourcesFileSuccess": "{{result.count}} sources were removed"
+      },
+      "1Hour": "1 hour",
+      "4Hours": "4 hours",
+      "12Hours": "12 hours",
+      "1Day": "1 day",
+      "1Week": "1 week",
+      "pausedForced": "Paused (forced)",
+      "paused": "Paused",
+      "lowest": "Lowest",
+      "low": "Low",
+      "normal": "Normal",
+      "high": "High",
+      "highest": "Highest",
+      "auto": "Auto",
+      "custom": "Custom...",
+      "pauseFor": "Pause for",
+      "setPriority": "Set priority",
+      "downloadFilesInOrder": "Download files in order",
+      "dropSlowSources": "Drop slow sources",
+      "removeOfflineSources": "Remove offline sources",
+      "recheckIntegrity": "Recheck integrity"
     },
     "paused": "Paused",
     "lowest": "Lowest",
@@ -575,7 +605,14 @@
       "actions": {
         "viewQueue": "View queue"
       }
-    }
+    },
+    "pausedUntil": "Paused until {{time}}",
+    "selectedBundles": "Selected ({{total}})...",
+    "clearSelection": "Clear selection",
+    "selectItem": "Select {{name}}",
+    "removedSources": "Removed sources",
+    "reason": "Reason",
+    "reAdd": "Re-add"
   },
   "transfers": {
     "table": {

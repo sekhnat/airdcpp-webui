@@ -59,7 +59,12 @@ const TableContainer: React.FC<TableContainerProps> = (props) => {
   const viewManager = useTableViewManager(props);
   const { t } = useTranslation();
 
-  const childToColumn = (column: React.ReactElement<ColumnProps>) => {
+  const childToColumn = (column: React.ReactElement<ColumnProps> | null) => {
+    if (!column) {
+      // Conditional column
+      return null;
+    }
+
     if (
       !!column.props.hideWidth &&
       viewManager.bounds.width > 0 &&
@@ -81,8 +86,9 @@ const TableContainer: React.FC<TableContainerProps> = (props) => {
       }
     }
 
+    const sortable = column.props.sortable !== false;
     return React.cloneElement(column, {
-      header: (
+      header: !sortable ? undefined : (
         <Plugins.ResizeCell onColumnResizeEnd={viewManager.onColumnResizeEndCallback}>
           <HeaderCell
             onClick={viewManager.onColumnClicked.bind(null, columnKey)}

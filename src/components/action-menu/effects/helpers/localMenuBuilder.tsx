@@ -1,4 +1,4 @@
-import { toActionI18nKey } from '@/utils/ActionUtils';
+import { toActionI18nKey, translateActionName } from '@/utils/ActionUtils';
 
 import * as UI from '@/types/ui';
 
@@ -80,7 +80,7 @@ const getMenuItem = <
         onClick: () => {
           // ..
         },
-        caption: action.displayName,
+        caption: translateActionName(action as any, menu.moduleData, t),
         children,
       },
     };

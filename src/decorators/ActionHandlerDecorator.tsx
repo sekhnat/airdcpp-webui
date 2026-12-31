@@ -171,6 +171,8 @@ const ActionHandlerDecorator = <
         actionData,
         confirmData: undefined,
         ...getCommonActionHandlerData(),
+      }).catch(() => {
+        // The error has been shown to the user already
       });
     }
   };

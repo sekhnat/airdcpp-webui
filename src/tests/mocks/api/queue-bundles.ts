@@ -20,6 +20,14 @@ export const QueueBundleSourceListResponse = [
   },
 ];
 
+export const QueueBundleBadSourceListResponse = [
+  {
+    id: MockHintedUser2Response.cid,
+    error: 'File not available',
+    user: MockHintedUser2Response,
+  },
+];
+
 export const QueueBundleRunningResponse = {
   downloaded_bytes: 17041136,
   id: 3048967561,
@@ -48,6 +56,9 @@ export const QueueBundleRunningResponse = {
   target: '/home/airdcpp/Downloads/1 Running/',
   time_added: 1614161559,
   time_finished: 0,
+  resume_time: 0,
+  sequential: false,
+  slow_disconnect: true,
   type: {
     directories: 3,
     files: 8,
@@ -85,6 +96,9 @@ export const QueueBundlesListResponse = [
     target: '/mnt/disk2/Ubuntu/',
     time_added: 1606321523,
     time_finished: 0,
+    resume_time: 0,
+    sequential: false,
+    slow_disconnect: true,
     type: {
       directories: 1,
       files: 1,
@@ -120,6 +134,9 @@ export const QueueBundlesListResponse = [
     target: '/invalid_path/Download error/',
     time_added: 1767262880,
     time_finished: 0,
+    resume_time: 0,
+    sequential: false,
+    slow_disconnect: true,
     type: {
       directories: 0,
       files: 92,
@@ -155,6 +172,9 @@ export const QueueBundlesListResponse = [
     target: '/home/airdcpp/Downloads/appveyor.yml',
     time_added: 1606313401,
     time_finished: 1606313403,
+    resume_time: 0,
+    sequential: false,
+    slow_disconnect: true,
     type: {
       content_type: '',
       id: 'file',
@@ -189,6 +209,9 @@ export const QueueBundlesListResponse = [
     target: '/home/airdcpp/Downloads/iw_6tb_2.png',
     time_added: 1673897772,
     time_finished: 1673901519,
+    resume_time: 0,
+    sequential: false,
+    slow_disconnect: true,
     type: {
       content_type: 'picture',
       id: 'file',
@@ -228,6 +251,9 @@ export const QueueBundlesListResponse = [
     target: '/home/airdcpp/Downloads/Validation error/',
     time_added: 1767289627,
     time_finished: 1767289648,
+    resume_time: 0,
+    sequential: false,
+    slow_disconnect: true,
     type: {
       directories: 0,
       files: 4,
@@ -263,6 +289,9 @@ export const QueueBundlesListResponse = [
     target: '/home/airdcpp/Downloads/chat_layout.png',
     time_added: 1605628537,
     time_finished: 0,
+    resume_time: 0,
+    sequential: false,
+    slow_disconnect: true,
     type: {
       content_type: 'picture',
       id: 'file',
@@ -297,6 +326,9 @@ export const QueueBundlesListResponse = [
     target: '/home/airdcpp/Downloads/file.r19',
     time_added: 1609436553,
     time_finished: 0,
+    resume_time: 0,
+    sequential: false,
+    slow_disconnect: true,
     type: {
       content_type: '',
       id: 'file',
@@ -331,6 +363,9 @@ export const QueueBundlesListResponse = [
     target: '/home/airdcpp/Downloads/ChangeLog',
     time_added: 1608369969,
     time_finished: 1608369970,
+    resume_time: 0,
+    sequential: false,
+    slow_disconnect: true,
     type: {
       content_type: '',
       id: 'file',
@@ -365,6 +400,9 @@ export const QueueBundlesListResponse = [
     target: '/home/airdcpp/Downloads/websocketpp/',
     time_added: 1629040876,
     time_finished: 1629040897,
+    resume_time: 0,
+    sequential: false,
+    slow_disconnect: true,
     type: {
       directories: 31,
       files: 41,
@@ -400,6 +438,9 @@ export const QueueBundlesListResponse = [
     target: '/home/airdcpp/Downloads/Sample/',
     time_added: 1600186998,
     time_finished: 0,
+    resume_time: 0,
+    sequential: false,
+    slow_disconnect: true,
     type: {
       directories: 0,
       files: 1,
@@ -435,6 +476,9 @@ export const QueueBundlesListResponse = [
     target: '/home/airdcpp/Downloads/Video 425/',
     time_added: 1722601980,
     time_finished: 1725615629,
+    resume_time: 0,
+    sequential: false,
+    slow_disconnect: true,
     type: {
       directories: 1,
       files: 20,
@@ -471,6 +515,9 @@ export const QueueBundlesListResponse = [
     target: '/home/airdcpp/Downloads/App 1/',
     time_added: 1722844949,
     time_finished: 0,
+    resume_time: 0,
+    sequential: false,
+    slow_disconnect: true,
     type: {
       directories: 0,
       files: 51,
@@ -506,6 +553,9 @@ export const QueueBundlesListResponse = [
     target: '/home/airdcpp/Downloads/Video 3/',
     time_added: 1669055317,
     time_finished: 0,
+    resume_time: 0,
+    sequential: false,
+    slow_disconnect: true,
     type: {
       directories: 1,
       files: 42,
@@ -541,6 +591,9 @@ export const QueueBundlesListResponse = [
     target: '/home/airdcpp/Downloads/Video 6/',
     time_added: 1724770568,
     time_finished: 0,
+    resume_time: 0,
+    sequential: false,
+    slow_disconnect: true,
     type: {
       directories: 1,
       files: 89,
@@ -576,6 +629,9 @@ export const QueueBundlesListResponse = [
     target: '/home/airdcpp/Downloads/Video 7/',
     time_added: 1734593821,
     time_finished: 0,
+    resume_time: 0,
+    sequential: false,
+    slow_disconnect: true,
     type: {
       directories: 2,
       files: 77,
@@ -611,6 +667,9 @@ export const QueueBundlesListResponse = [
     target: '/home/airdcpp/Downloads/Video 2/',
     time_added: 1734506924,
     time_finished: 0,
+    resume_time: 0,
+    sequential: false,
+    slow_disconnect: true,
     type: {
       directories: 3,
       files: 89,

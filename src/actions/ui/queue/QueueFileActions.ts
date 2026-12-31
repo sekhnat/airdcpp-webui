@@ -44,6 +44,37 @@ export const QueueFileSearchAlternatesAction = {
   handler: handleSearchFileAlternates,
 };
 
+const handleRecheckFile: Handler = ({ itemData: file, socket }) => {
+  return socket.post(`${QueueConstants.FILES_URL}/${file.id}/recheck`);
+};
+
+const handleRemoveOfflineSources: Handler = ({ itemData: file, socket }) => {
+  return socket.post(`${QueueConstants.FILES_URL}/${file.id}/sources/remove_offline`);
+};
+
+const hasOfflineSources: Filter = (data) =>
+  itemNotFinished(data) && data.itemData.sources.online < data.itemData.sources.total;
+
+export const QueueFileRecheckAction = {
+  id: 'recheck',
+  displayName: 'Recheck integrity',
+  access: API.AccessEnum.QUEUE_EDIT,
+  icon: IconConstants.REFRESH_COLORED,
+  handler: handleRecheckFile,
+};
+
+export const QueueFileRemoveOfflineSourcesAction = {
+  id: 'removeOfflineSources',
+  displayName: 'Remove offline sources',
+  access: API.AccessEnum.QUEUE_EDIT,
+  icon: IconConstants.OFFLINE,
+  filter: hasOfflineSources,
+  handler: handleRemoveOfflineSources,
+  notifications: {
+    onSuccess: '{{result.count}} sources were removed',
+  },
+};
+
 export const QueueFileRemoveAction = {
   id: 'remove',
   displayName: 'Remove',
@@ -64,6 +95,8 @@ export const QueueFileRemoveAction = {
 const QueueFileActions: UI.ActionListType<API.QueueFile> = {
   search: QueueFileSearchAction,
   searchAlternates: QueueFileSearchAlternatesAction,
+  removeOfflineSources: QueueFileRemoveOfflineSourcesAction,
+  recheck: QueueFileRecheckAction,
   remove: QueueFileRemoveAction,
 };
 
