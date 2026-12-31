@@ -17,6 +17,7 @@ import Form, {
 import { isValueSet, translateForm } from '@/utils/FormUtils';
 import Button from '@/components/semantic/Button';
 import AccordionStructField from './AccordionStructField';
+import AccordionListField from './AccordionListField';
 
 interface Entry extends UI.FormValueMap {
   file_type: API.SearchQuery['file_type'];
@@ -146,6 +147,7 @@ class SearchOptionsForm extends PureComponent<SearchOptionsFormProps> {
     } else if (id === 'excluded') {
       Object.assign(fieldOptions, {
         disableOrder: true,
+        template: AccordionListField,
       });
     } else if (id === 'file_type') {
       Object.assign(fieldOptions, {

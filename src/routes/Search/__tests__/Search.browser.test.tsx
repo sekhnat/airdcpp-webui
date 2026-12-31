@@ -374,6 +374,7 @@ describe('Search layout', () => {
     );
 
     // Excluded words
+    await userEvent.click(getByRole('button', { name: 'Excluded words' }));
     await userEvent.click(getByRole('button', { name: 'Add' }));
     const excludedField = getByRole('form').querySelector<HTMLInputElement>(
       'input[name="excluded[0]"], input[name*="excluded"]',

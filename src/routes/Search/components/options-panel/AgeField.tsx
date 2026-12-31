@@ -31,8 +31,10 @@ const getInitialUnitIndex = (value: number | null) => {
     return 0;
   }
 
-  const index = AgeUnits.findLastIndex(({ seconds }) => value % seconds === 0);
-  return Math.max(index, 0);
+  return AgeUnits.reduce(
+    (result, { seconds }, index) => (value % seconds === 0 ? index : result),
+    0,
+  );
 };
 
 const AgeField: React.FC<AgeFieldProps> = ({ inputProps, onChange, value }) => {
