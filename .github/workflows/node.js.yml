@@ -5,7 +5,7 @@ name: Node.js CI
 
 on:
   push:
-    branches: ['master']
+    branches: ['master', 'feature/**']
   pull_request:
     branches: ['master']
 
@@ -28,7 +28,8 @@ jobs:
 
       # Setup
       - run: npm ci
-      - run: npm install @vitest/coverage-v8
+      # The version must match with the installed vitest version
+      - run: npm install --no-save "@vitest/coverage-v8@$(node -p "require('./node_modules/vitest/package.json').version")"
       - run: npx playwright install --with-deps
 
       # Run tests
